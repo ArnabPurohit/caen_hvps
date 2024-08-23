@@ -260,6 +260,7 @@ class CAEN_Controller:
         )  # Array of 1 as we do this one at a time in this code
         c_new_value = c_float(new_value)
         # Call CAENHV_SetChParam from c-api to set one parameter value at a time for a single channel
+        print(parameter.encode("utf-8"), " is the Parameter you are about to change!!!")
         return_code = self.libcaenhvwrapper_so.CAENHV_SetChParam(
             self.handle,
             slot,

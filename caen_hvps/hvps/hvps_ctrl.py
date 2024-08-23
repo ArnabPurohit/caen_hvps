@@ -271,7 +271,8 @@ def process_cli_args(args, config_dict):
             print("Must specify --chan")
         else:
             my_hvps_ctrl.unbias_channel()
-    elif args.action == "set_param":
+    ##elif before Changed by AP
+    if args.action == "set_param":
         if args.channel_selected is None:
             print("Must specify --chan")
         else:
@@ -279,7 +280,7 @@ def process_cli_args(args, config_dict):
                 args.param_value = int(args.param_value)
             else:
                 args.param_value = float(args.param_value)
-
+            print("Slot:", my_slot, " Par Name", args.param, " Ch Num:", int(args.channel_selected), " Param value:", args.param_value)
             my_hvps_ctrl.HVPS[0].set_channel_param(
                 args.hvps_name,
                 my_slot,
@@ -299,8 +300,8 @@ def process_cli_args(args, config_dict):
         my_hvps_ctrl.HVPS[0].status_all_channels(args.hvps_name)
 
     del my_hvps_ctrl.HVPS[0]
-    # print("Time 2")  # Uncommented this and the next line to try init'ing again.  This should work if CAEN ever fixes their CApi which they promised back in Nov2020
-    # HVPS = HVPS_Class(caen_system_info_list)
+    #print("Time 2")  # Uncommented this and the next line to try init'ing again.  This should work if CAEN ever fixes their CApi which they promised back in Nov2020
+    #HVPS = HVPS_Class(caen_system_info_list)
 
     return
 
@@ -405,8 +406,9 @@ def main():
         choices=(
             "I1Set",
             "V0Set",
+            "I0Set",
             "RUp",
-            "RDwn",
+            "RDWn",
             "Pon",
             "Pw",
             "TripInt",
@@ -546,7 +548,7 @@ def run(device, mqtt_host):
         my_slot = int(config_dict["default_slot"])
     else:
         my_slot = args.slot_selected
-
+    channel_number = args.channel_selected
     my_hvps_ctrl = hvps_ctrl(config_dict, args, my_slot)
     my_hvps_ctrl.iset_current = args.iset_current
     my_hvps_ctrl.vset_current = args.vset_current
@@ -562,7 +564,7 @@ def run(device, mqtt_host):
             )
             # TODO: check if it is true
         msg = my_hvps_ctrl.HVPS[0].show_channel_status(channel_status_list)
-        slot = msg["slot"]
+        my_slot = msg["slot"]
         channel_name = msg["chan_name"]
         channel_number = msg["chan_num"]
         channel_info = msg["chan_info"]
@@ -571,7 +573,10 @@ def run(device, mqtt_host):
     topic = "/SY4527/status"
     client.subscribe(topic)
     while 1:
-        formatted_msg = f"Message:\nSlot: {slot} | Channel Name: {channel_name} | Channel#: {channel_number} | "
+        if args.status == True:
+            formatted_msg = f"Message:\nSlot: {my_slot} | Channel Name: {channel_name} | Channel#: {channel_number} | "
+        else:
+            formatted_msg = f"Message:\nSlot: {my_slot} | Channel Name: CHANNEL{channel_number} | Channel#: {channel_number} | "
         # formatted_msg = "Message:\n"
         for item in channel_info:
             if "parameter" in item and "value" in item:
@@ -594,6 +599,7 @@ def run(device, mqtt_host):
 if __name__ == "__main__":
     main()
     # mqtt_host = "docker.for.mac.host.internal" # if you are working locally
-    mqtt_host = "lyovis12.in2p3.fr"  # or with hostaname:mqtt_host = "lyovis12.in2p3.fr"
+    #mqtt_host = "lyovis12.in2p3.fr"  # or with hostaname:mqtt_host = "lyovis12.in2p3.fr"
+    mqtt_host = "mosquitto"
     # mqtt_port = 1883
     run(hvps_ctrl, mqtt_host)

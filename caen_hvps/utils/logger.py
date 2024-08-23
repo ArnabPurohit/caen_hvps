@@ -6,7 +6,8 @@ def set_logger(logger_name):
     log_format = "%(asctime)s - %(levelname)s - %(message)s"
 
     log = logging.getLogger(logger_name)
-    level = os.environ.get("LOG_LEVEL", "INFO")
+    #level = os.environ.get("LOG_LEVEL", "INFO")
+    level = os.environ.get("LOG_LEVEL", "DEBUG")
     log.setLevel(level)
     handler = logging.StreamHandler()
     handler.setFormatter(logging.Formatter(log_format))
