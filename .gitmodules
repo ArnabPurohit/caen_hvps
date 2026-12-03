@@ -1,0 +1,3 @@
+[submodule "py-caen-libs"]
+	path = py-caen-libs
+	url = https://github.com/ArnabPurohit/py-caen-libs.git
