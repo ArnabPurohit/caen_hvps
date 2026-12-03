@@ -129,3 +129,25 @@ dmypy.json
 .pyre/
 *.idea
 *.DS_Store
+
+# ===========================================================================
+# Added 2026-12-03 - secrets, vendored libs and scratch files
+# ===========================================================================
+
+# --- Secrets -------------------------------------------------------------
+# config.json carries the SY4527 crate username and password. Commit only
+# the placeholder template, config.json.example.
+py-caen-libs/config.json
+
+# --- Vendored CAEN library -----------------------------------------------
+# Extracted from CAENHVWrapper-6.3.tgz. Redistribution is governed by CAEN's
+# licence, so install it from the vendor tarball at build time instead of
+# committing it here.
+caenlib/
+
+# --- Editor / scratch / backup copies ------------------------------------
+*.orig
+*.old
+*.bak
+*.bak.*
+*~
