@@ -140,10 +140,15 @@ dmypy.json
 py-caen-libs/config.json
 
 # --- Vendored CAEN library -----------------------------------------------
-# Extracted from CAENHVWrapper-6.3.tgz. Redistribution is governed by CAEN's
-# licence, so install it from the vendor tarball at build time instead of
-# committing it here.
-caenlib/
+# The canonical copy is TRACKED at caen_hvps/caenlib/ and the Dockerfile builds
+# from it, so a clone of this repo is sufficient - nothing is copied by hand.
+# CAEN permits this: CAEN_License_Agreement.txt inside the tarball grants a
+# licence to "redistribute it freely" provided the software, its installer and
+# this notice are not altered and it is not resold. Shipping the vendor tarball
+# unmodified meets those terms and carries the notice with it.
+# The rule below ignores only the stray top-level duplicate that some machines
+# have; it does not and must not untrack the copy above.
+/caenlib/
 
 # --- Editor / scratch / backup copies ------------------------------------
 *.orig
